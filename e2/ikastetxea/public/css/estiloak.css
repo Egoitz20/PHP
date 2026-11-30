@@ -19,7 +19,7 @@ li {
     list-style: none;
 }
 
-a {
+.amenu {
     text-decoration: none;
     color: black;
 }
@@ -28,10 +28,17 @@ main {
     border: 1px solid black;
 }
 
-a:hover {
+.amenu:hover {
     background-color: cadetblue;
     border-radius: 5px;
     padding: 7px;
     font-size: 20px;
     color: yellow;
+}
+
+table,
+th,
+td {
+    border: 1px solid black;
+    text-align: center;
 }

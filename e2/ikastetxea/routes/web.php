@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\StudentController;
 
 /* Route::get('/', function () {
     return view('welcome');
@@ -22,3 +23,10 @@ Route::get('/kokapena', function () {
 Route::get('/ordutegia-eta-kontaktua', function () {
     return view('ordutegia-eta-kontaktua.ordutegia-eta-kontaktua');
 })->name('ordutegia-eta-kontaktua');
+
+ /* Route::get('/ikasleak', function () {
+    return view('ikasleak.ikasleak');
+})->name('ikasleak'); */
+
+Route::get('/ikasleak', [StudentController::class, 'index'])->name('student.index');
+Route::get('/ikasleak/{id}', [StudentController::class, 'show'])->name('student.show');
