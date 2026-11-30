@@ -25,7 +25,7 @@
 </table>
 
 <form action="{{ route('student.index') }}" method="GET">
-    <input type="number" name="adinMax" id="adinMax" value="{{ request('adinMin') }}">
+    <input type="number" name="adinMax" id="adinMax" value="{{ request('adinMax') }}">
     <input type="submit" value="Filtratu">
     <a href="{{ route('student.index') }}">Reset</a>
 </form>

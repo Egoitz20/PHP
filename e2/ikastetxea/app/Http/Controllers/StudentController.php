@@ -11,11 +11,8 @@ class StudentController extends Controller
     {
         $ikasleak = $this->getIkasleak();
 
-        // Comprueba si en la URL viene el parámetro 'adinMax' (por ejemplo: /ikasleak?adinMax=21)
-        // y que no esté vacío (para evitar que al enviar el campo en blanco se filtre por 0).
-        if ($request->has('adinMax') && $request->input('adinMax') !== null && $request->input('adinMax') !== '') {
-            // Obtiene el valor de 'adinMax' de la petición y lo convierte a número entero (int).
-            $adinMax = (int) $request->input('adinMax');
+        if ($request->has('adinMax')) {
+            $adinMax = $request->input('adinMax');
 
             // array_filter() recorre todo el array $ikasleak y devuelve un nuevo array
             // solo con los elementos en los que la función devuelva true.
@@ -23,7 +20,7 @@ class StudentController extends Controller
                 $ikasleak,
                 // Función flecha (fn): recibe cada alumno ($ikaslea) y devuelve true (bool)
                 // si su edad ('adina') es menor o igual que $adinMax; si es false, lo descarta.
-                fn (array $ikaslea): bool => $ikaslea['adina'] <= $adinMax
+                fn(array $ikaslea): bool => $ikaslea['adina'] <= $adinMax
             );
         }
 
