@@ -56,3 +56,13 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Iniciar Laravel
+
+composer run dev
+
+## Crear y ejecutar test
+
+Crear: php artisan make:test NombreTest
+Ejecutar todos los test: php artisan test
+Ejecutar un test: php artisan test tests/Feature/NombreTest.php
