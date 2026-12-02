@@ -7,7 +7,7 @@ use Illuminate\View\View;
 
 class StudentController extends Controller
 {
-    public function index(Request $request): View
+    /*  public function index(Request $request): View
     {
         $ikasleak = $this->getIkasleak();
 
@@ -54,5 +54,13 @@ class StudentController extends Controller
         ];
 
         return $ikasleak;
+    } */
+
+    public function index(Request $request): View {}
+
+    public function show(string $id): View {}
+
+    public function getStudents(): array {
+        
     }
 }
