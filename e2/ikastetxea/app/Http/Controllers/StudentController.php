@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -56,11 +57,29 @@ class StudentController extends Controller
         return $ikasleak;
     } */
 
-    public function index(Request $request): View {}
+    public function index(Request $request): View
+    {
+        // Iniciamos una consulta sobre el modelo Student (tabla 'students') sin ejecutarla todavía
+        $query = Student::query();
 
-    public function show(string $id): View {}
+        // Comprobamos si el usuario ha enviado el filtro 'adinMax' con algún valor
+        if ($request->filled('adinMax')) {
+            // Añadimos la condición WHERE age <= adinMax a la consulta SQL
+            $query->where('age', '<=', $request->input('adinMax'));
+        }
 
-    public function getStudents(): array {
-        
+        // Ejecutamos la consulta con ->get() para obtener una colección de objetos Student
+        $ikasleak = $query->get();
+
+        return view('ikasleak.ikasleak', ['ikasleak' => $ikasleak]);
+    }
+
+    public function show(string $id): View
+    {
+        // findOrFail() busca el alumno por su ID en la BD; si no existe, devuelve automáticamente un error 404
+        $ikaslea = Student::findOrFail($id);
+
+        // Pasamos la variable con el nombre 'ikaslea' (exactamente como la espera la vista ikasle.blade.php)
+        return view('ikasleak.ikasle', ['ikaslea' => $ikaslea]);
     }
 }
